@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestido Lino Natural | Velvet & Aura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --cream: #FDF8F3;
+            --cream-dark: #F5EDE4;
+            --beige: #E8DCC4;
+            --mocha: #C4B5A0;
+            --terracotta: #D4A574;
+            --charcoal: #4A4A48;
+            --warm-white: #FFFCF8;
+            --whatsapp: #25D366;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(253, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--terracotta);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 400;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            color: var(--charcoal);
+            transition: color 0.3s ease;
+        }
+
+        .nav-icons a:hover {
+            color: var(--terracotta);
+        }
+
+        .nav-icons svg {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .whatsapp-btn {
+            background: var(--whatsapp);
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            color: white !important;
+        }
+
+        .breadcrumbs {
+            padding: 8rem 5% 2rem;
+            background: var(--warm-white);
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .breadcrumbs-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+            color: var(--mocha);
+        }
+
+        .breadcrumbs-content a {
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+
+        .breadcrumbs-content a:hover {
+            color: var(--terracotta);
+        }
+
+        .breadcrumbs-content span {
+            margin: 0 0.5rem;
+        }
+
+        .product-detail {
+            padding: 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .product-gallery {
+            position: sticky;
+            top: 100px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--beige) 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            margin-bottom: 1rem;
+        }
+
+        .thumbnail-list {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background: var(--cream-dark);
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .thumbnail:hover, .thumbnail.active {
+            border-color: var(--terracotta);
+        }
+
+        .product-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price-detail {
+            font-size: 1.8rem;
+            color: var(--terracotta);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-description {
+            line-height: 1.8;
+            color: var(--charcoal);
+            opacity: 0.85;
+            margin-bottom: 2rem;
+        }
+
+        .product-meta-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .product-meta-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--beige);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .meta-label {
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .size-selector {
+            margin-bottom: 2rem;
+        }
+
+        .size-label {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .size-option {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--beige);
+            background: var(--warm-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .size-option:hover, .size-option.active {
+            border-color: var(--terracotta);
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .color-selector {
+            margin-bottom: 2rem;
+        }
+
+        .color-label {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .color-option:hover, .color-option.active {
+            border-color: var(--charcoal);
+        }
+
+        .color-cream { background: #F5E6D3; }
+        .color-beige { background: #D4C4A8; }
+        .color-terracotta { background: #C4956A; }
+        .color-mocha { background: #8B7355; }
+
+        .cta-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            padding: 1.2rem;
+            background: var(--charcoal);
+            color: var(--warm-white);
+            border: none;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--terracotta);
+        }
+
+        .btn-whatsapp {
+            padding: 1.2rem;
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .related-products {
+            padding: 4rem 5%;
+            background: var(--warm-white);
+            margin-top: 4rem;
+        }
+
+        .related-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--cream);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 30px rgba(74, 74, 72, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--beige) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-details {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: var(--terracotta);
+            font-weight: 700;
+        }
+
+        footer {
+            background: var(--cream-dark);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid var(--beige);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: var(--charcoal);
+            opacity: 0.7;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: var(--charcoal);
+            opacity: 0.7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            opacity: 1;
+            color: var(--terracotta);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--beige);
+            color: var(--charcoal);
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .product-detail { grid-template-columns: 1fr; }
+            .main-image { height: 400px; }
+            .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Velvet <span>&</span> Aura</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="vestidos.html">Vestidos</a></li>
+            <li><a href="blusas.html">Blusas</a></li>
+            <li><a href="accesorios.html">Accesorios</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="#" title="Buscar">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </a>
+            <a href="#" title="Cuenta">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </a>
+            <a href="#" title="Carrito">
+                <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </a>
+            <a href="https://wa.me/+584161606292?text=Hola%20Velvet%20%26%20Aura,%20estoy%20interesada%20en%20el%20Vestido%20Lino%20Natural" target="_blank" class="whatsapp-btn" title="Consultar por WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <div class="breadcrumbs">
+        <div class="breadcrumbs-content">
+            <a href="index.html">Inicio</a> <span>/</span> <a href="vestidos.html">Vestidos</a> <span>/</span> <strong>Vestido Lino Natural</strong>
+        </div>
+    </div>
+
+    <section class="product-detail">
+        <div class="product-gallery">
+            <div class="main-image">👗</div>
+            <div class="thumbnail-list">
+                <div class="thumbnail active">👗</div>
+                <div class="thumbnail">👗</div>
+                <div class="thumbnail">👗</div>
+                <div class="thumbnail">👗</div>
+            </div>
+        </div>
+
+        <div class="product-info">
+            <span style="color: var(--terracotta); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem;">Nueva Colección</span>
+            <h1>Vestido Lino Natural</h1>
+            <div class="product-price-detail">$129.00</div>
+            
+            <p class="product-description">
+                Vestido midi confeccionado en 100% lino orgánico italiano. Corte fluido que se adapta a tu silueta con elegancia natural. 
+                Perfecto para días de verano o eventos informales. El lino transpirable mantiene la frescura incluso en los días más cálidos.
+            </p>
+
+            <ul class="product-meta-list">
+                <li><span class="meta-label">Material</span> <span>100% Lino Orgánico</span></li>
+                <li><span class="meta-label">Origen</span> <span>Italia</span></li>
+                <li><span class="meta-label">Cuidado</span> <span>Lavado en frío</span></li>
+                <li><span class="meta-label">Envío</span> <span>Gratis a partir de $150</span></li>
+            </ul>
+
+            <div class="color-selector">
+                <span class="color-label">Color:</span>
+                <div class="color-options">
+                    <div class="color-option color-cream active" title="Crema"></div>
+                    <div class="color-option color-beige" title="Beige"></div>
+                    <div class="color-option color-terracotta" title="Terracota"></div>
+                    <div class="color-option color-mocha" title="Moka"></div>
+                </div>
+            </div>
+
+            <div class="size-selector">
+                <span class="size-label">Talla:</span>
+                <div class="size-options">
+                    <div class="size-option">XS</div>
+                    <div class="size-option active">S</div>
+                    <div class="size-option">M</div>
+                    <div class="size-option">L</div>
+                    <div class="size-option">XL</div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <a href="https://wa.me/+584161606292?text=Hola%20Velvet%20%26%20Aura,%20quiero%20comprar%20el%20Vestido%20Lino%20Natural%20en%20talla%20S%20color%20Crema" target="_blank" class="btn-whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Comprar por WhatsApp
+                </a>
+                <button class="btn-primary">Añadir al Carrito</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="related-products">
+        <h2 class="related-title">También te puede gustar</h2>
+        <div class="product-grid">
+            <a href="#" class="product-card">
+                <div class="product-image">👗</div>
+                <div class="product-details">
+                    <h3 class="product-name">Vestido Midi Seda</h3>
+                    <p class="product-price">$189.00</p>
+                </div>
+            </a>
+            <a href="#" class="product-card">
+                <div class="product-image">👗</div>
+                <div class="product-details">
+                    <h3 class="product-name">Vestido Wrap Crema</h3>
+                    <p class="product-price">$145.00</p>
+                </div>
+            </a>
+            <a href="#" class="product-card">
+                <div class="product-image">👗</div>
+                <div class="product-details">
+                    <h3 class="product-name">Vestido Largo Bohemio</h3>
+                    <p class="product-price">$165.00</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <a href="https://wa.me/+584161606292?text=Hola%20Velvet%20%26%20Aura,%20tengo%20una%20consulta%20sobre%20el%20Vestido%20Lino%20Natural" target="_blank" class="whatsapp-float" title="Consultar por WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Velvet <span>&</span> Aura</a>
+                <p>Elegancia cremosa para el día a día. Moda consciente, diseño atemporal.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="vestidos.html">Vestidos</a></li>
+                    <li><a href="blusas.html">Blusas & Tops</a></li>
+                    <li><a href="accesorios.html">Accesorios</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="https://wa.me/+584161606292?text=Consulta%20sobre%20envíos" target="_blank">Envíos</a></li>
+                    <li><a href="https://wa.me/+584161606292?text=Consulta%20sobre%20devoluciones" target="_blank">Devoluciones</a></li>
+                    <li><a href="https://wa.me/+584161606292?text=Consulta%20sobre%20tallas" target="_blank">Tallas</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="https://wa.me/+584161606292?text=Hola%20Velvet%20%26%20Aura" target="_blank">WhatsApp</a></li>
+                    <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Velvet & Aura. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
